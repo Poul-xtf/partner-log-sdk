@@ -32,7 +32,7 @@ SDK 发布到 JitPack 后，目标 App 在 `settings.gradle.kts` 的 `dependency
 
 ```kotlin
 dependencies {
-    debugImplementation("com.github.Poul-xtf.partner-log-sdk:sdk-okhttp:v0.1.0")
+    debugImplementation("com.github.Poul-xtf.partner-log-sdk:sdk-okhttp:v0.1.1")
 }
 ```
 

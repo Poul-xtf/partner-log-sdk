@@ -22,7 +22,7 @@
 将本目录作为[独立公开 GitHub 仓库](https://github.com/Poul-xtf/partner-log-sdk)的根目录上传（不要把上层 `app-log` 目录作为仓库根目录）。`sdk-core` 和 `sdk-okhttp` 已配置 `release` AAR 与源码包发布；`sample` 不发布。JitPack 使用仓库的 Git 标签作为版本号。
 
 1. 在 GitHub 创建公开仓库并推送本目录的源码；确认 `gradlew` 可执行，且 `gradle/wrapper/gradle-wrapper.jar` 已提交。不要提交 `local.properties`、构建产物或本机缓存。
-2. 创建并推送版本标签，例如 `v0.1.0`。在 [jitpack.io](https://jitpack.io/#Poul-xtf/partner-log-sdk) 输入 `Poul-xtf/partner-log-sdk`，选择该标签并点击 **Get it**，等待两个库模块构建成功。
+2. 创建并推送版本标签，例如 `v0.1.1`。在 [jitpack.io](https://jitpack.io/#Poul-xtf/partner-log-sdk) 输入 `Poul-xtf/partner-log-sdk`，选择该标签并点击 **Get it**，等待两个库模块构建成功。
 3. 接入方在 `settings.gradle.kts` 的 `dependencyResolutionManagement.repositories` 中加入 JitPack：
 
 ```kotlin
@@ -33,7 +33,7 @@ maven { url = uri("https://jitpack.io") }
 
 ```kotlin
 dependencies {
-    debugImplementation("com.github.Poul-xtf.partner-log-sdk:sdk-okhttp:v0.1.0")
+    debugImplementation("com.github.Poul-xtf.partner-log-sdk:sdk-okhttp:v0.1.1")
 }
 ```
 
@@ -43,7 +43,7 @@ dependencies {
 ./gradlew :sdk-core:publishReleasePublicationToMavenLocal :sdk-okhttp:publishReleasePublicationToMavenLocal
 ```
 
-使用 JDK 21 和本机 Android SDK，运行 `./gradlew :sdk-core:testDebugUnitTest :sdk-okhttp:assembleDebug :sample:assembleDebug` 验证。首次打开工程时，Android Studio 会创建本机的 `local.properties`；当前机器已配置。
+SDK 使用 Kotlin 1.9.22、Android Gradle Plugin 8.10.1 和 Gradle 8.11.1 构建，供使用 Kotlin 1.9 编译器的目标 App 接入。使用 JDK 17 和本机 Android SDK，运行 `./gradlew :sdk-core:testDebugUnitTest :sdk-okhttp:assembleDebug :sample:assembleDebug` 验证。首次打开工程时，Android Studio 会创建本机的 `local.properties`；当前机器已配置。
 
 `sdk-core` 提供 `PartnerLink.sink`：目标 debug 包产生网络日志时，SDK 使用有界异步队列自动发送到同机伴侣 App 的 ContentProvider，无需配对或手动开始采集。伴侣 App 未安装或队列已满时丢弃日志，不改变原网络请求。release 包内即使误创建 `PartnerLink` 也不会发送，但推荐只在 debug 源集中接入。
 
